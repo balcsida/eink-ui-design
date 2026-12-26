@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adapts-reading-list-page
+expected_outcome: |
+  A single HTML file that keeps search, mark done, delete, count and status, with no motion, black on white, paging, and code old Kindle browsers can run.
+context:
+  scaffold_script: place-files.sh

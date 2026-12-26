@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading list</title>
+<style>
+  :root { --muted: #9aa0a6; --line: #e8eaed; }
+  body { font: 300 14px/1.5 Inter, system-ui, sans-serif; color: #3c4043; background: #fafafa; margin: 0; }
+  header { position: sticky; top: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(8px); padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  #q { border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; width: 220px; }
+  .card { background: #fff; margin: 14px 20px; padding: 14px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+  .meta { color: var(--muted); font-size: 12px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .unread { background: #ea4335; } .reading { background: #fbbc04; } .done { background: #34a853; }
+  .actions { opacity: 0; transition: opacity .2s; }
+  .card:hover .actions { opacity: 1; }
+  .actions button { font-size: 11px; padding: 3px 8px; border: 0; background: #f1f3f4; border-radius: 4px; }
+  .spinner { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: #4285f4; border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #323232; color: #fff; padding: 10px 18px; border-radius: 8px; opacity: 0; transition: opacity .3s; }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header><b>Reading list</b> <input id="q" placeholder="Search…"> <span class="meta" id="count"></span></header>
+<div id="list"></div>
+<div class="spinner" id="spinner"></div>
+<div id="toast"></div>
+<script>
+const items = Array.from({length: 63}, (_, i) => ({
+  id: i, title: `Article ${i + 1}: notes on slow software`, site: ['lwn.net','acoup.blog','example.org'][i % 3],
+  mins: 3 + (i * 7) % 25, status: ['unread','reading','done'][i % 3]
+}));
+let shown = 0, query = '';
+const list = document.getElementById('list');
+const match = () => items.filter(x => x.title.toLowerCase().includes(query.toLowerCase()));
+function card(x) {
+  const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `<span class="dot ${x.status}"></span> <b>${x.title}</b>
+    <div class="meta">${x.site} · ${x.mins} min</div>
+    <div class="actions"><button data-a="done">Done</button> <button data-a="del">Delete</button></div>`;
+  d.querySelector('[data-a=done]').onclick = () => { x.status = 'done'; toast('Marked as done'); reset(); };
+  d.querySelector('[data-a=del]').onclick = () => { items.splice(items.indexOf(x), 1); toast('Deleted'); reset(); };
+  return d;
+}
+function more() {
+  const m = match();
+  m.slice(shown, shown + 10).forEach(x => list.append(card(x)));
+  shown = Math.min(shown + 10, m.length);
+  document.getElementById('spinner').style.display = shown < m.length ? '' : 'none';
+  document.getElementById('count').textContent = `${m.length} items`;
+}
+function reset() { list.innerHTML = ''; shown = 0; more(); }
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }
+document.getElementById('q').oninput = e => { query = e.target.value; reset(); };
+new IntersectionObserver(e => e[0].isIntersecting && setTimeout(more, 400)).observe(document.getElementById('spinner'));
+more();
+</script>
+</body>
+</html>

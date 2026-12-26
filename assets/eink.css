@@ -1,0 +1,42 @@
+/* E-ink baseline. Active only under <html data-eink>.
+   No custom properties, flex or grid: old Kindle browsers lack them.
+   Sizes are in em, so the script in references/web.md can scale them all at once. */
+html[data-eink] *, html[data-eink] *::before, html[data-eink] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-tap-highlight-color: transparent; /* the grey tap flash */
+}
+html[data-eink] { font-size: 18px; color: #000; background: #fff; color-scheme: light; }
+html[data-eink] body { color: #000; background: #fff; font-size: 1em; line-height: 1.5; }
+html[data-eink] main { max-width: 66ch; text-align: left; }
+html[data-eink] a { color: #000; text-decoration: underline; }
+html[data-eink] hr { border: 0; border-top: 2px solid #000; }
+
+html[data-eink] button, html[data-eink] .button,
+html[data-eink] input, html[data-eink] select, html[data-eink] textarea {
+  min-height: 2.7em; min-width: 2.7em; /* 48px at the base size */
+  border: 2px solid #000; border-radius: 0;
+  color: #000; background: #fff; font: inherit; opacity: 1;
+}
+html[data-eink] input[type="checkbox"], html[data-eink] input[type="radio"] {
+  min-height: 0; min-width: 0; width: 1.6em; height: 1.6em; /* give the label the full-size target */
+}
+/* Press feedback: invert this control only, a small 1-bit change */
+html[data-eink] button:active, html[data-eink] .button:active { color: #fff; background: #000; }
+html[data-eink] button:disabled { border-style: dashed; }
+html[data-eink] :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+
+/* Lasting state by shape, never by inversion: that means "pressed".
+   Both states take the same room, so nothing reflows. */
+html[data-eink] [role="tab"] { border-bottom: 6px solid #fff; }
+html[data-eink] [role="tab"][aria-selected="true"] { border-bottom-color: #000; font-weight: 700; }
+html[data-eink] [role="checkbox"]::before { content: "\25A1\00A0"; }
+html[data-eink] [role="checkbox"][aria-checked="true"]::before { content: "\25A0\00A0"; }
+
+/* Volatile numbers: fixed slot, so 9 to 10 moves nothing */
+html[data-eink] .num { display: inline-block; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }

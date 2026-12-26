@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: esp32-battery-weather
+expected_outcome: |
+  A GxEPD2 sketch whose full-refresh schedule survives deep sleep, with aligned windows, one paint per wake, and visible data age.
