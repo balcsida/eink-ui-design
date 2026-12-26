@@ -28,6 +28,21 @@ Claude Code picks it up in the next session. Ask for something with an e-ink tar
 
 Where the skill and the report disagree, follow the skill. [SOURCES.md](SOURCES.md) lists the differences and why.
 
+## Test results
+
+Claude did each task in `evals/` with and without the skill, one run each. The numbers are checks passed.
+
+| Task | With the skill | Without |
+|---|---|---|
+| Battery weather station on an ESP32 | 8/8 | 8/8 |
+| Reading list page for a Kindle and a Kobo | 10/10 | 9/10 |
+| Pen app for BOOX and Supernote | 10/10 | 8/10 |
+| Kids' chores page for a Kobo on the fridge | 8/8 | 7/8 |
+
+Claude already does well on these without the skill, so the gain is small. Without it, Claude missed touch feedback in two tasks, large enough buttons in one, and a check for non-BOOX devices in one.
+
+The checks were written together with the skill, and a few were added or reworded after the first results, so don't read this as an independent benchmark. An earlier version of the skill got 9/10 on the reading list, because its detection script missed old Kindles. The 10/10 is from after that fix.
+
 ## Limits
 
 - Nothing here has been tested on a real e-ink screen. Page checks ran in an old WebKit on a PC.
