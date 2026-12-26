@@ -55,6 +55,7 @@ For `references/web.md` and `assets/eink.css`.
 - ✓ [W3C: Media Queries Level 4 (`update`, `monochrome`)](https://www.w3.org/TR/mediaqueries-4/)
 - ✓ [Thor Galle: Documentation for the Kindle browser (Paperwhite 3, firmware 5.16.2.1.1)](https://thorgalle.me/notes/documentation-for-the-kindle-browser)
 - ✓ [Grumpy Blog: Kindle Paperwhite browser](https://blog-59k.pages.dev/en/kindle_paperwhite_browser)
+- ✓ [abrahamnm/filesync.koplugin PR 62: how the Kobo browser identifies itself](https://github.com/abrahamnm/filesync.koplugin/pull/62)
 - [r-cha/r-cha PR 9: readable on Kindle browsers](https://github.com/r-cha/r-cha/pull/9) (R26)
 - [thorsten-klein/logic-puzzles PR 32: PocketBook detection](https://github.com/thorsten-klein/logic-puzzles/pull/32) (R33)
 - [orhunakkan/agentic-library issue 175: e-ink display mode](https://github.com/orhunakkan/agentic-library/issues/175) (R49)
@@ -149,7 +150,6 @@ For `references/embedded.md`.
 Read by the test agents. The skill takes no rule from them.
 
 - ✓ [Espressif: ESP-IDF system time](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/system_time.html)
-- ✓ [abrahamnm/filesync.koplugin PR 62](https://github.com/abrahamnm/filesync.koplugin/pull/62)
 - ✓ [mpdairy/monopaint wiki](https://github.com/mpdairy/monopaint/wiki)
 - ✓ [dwongdev/sugoi-supernote](https://github.com/dwongdev/sugoi-supernote)
 - ✓ [eWritable: Supernote Nomad](https://ewritable.net/brands/ratta-supernote/tablets/supernote-a6-x2-nomad/)

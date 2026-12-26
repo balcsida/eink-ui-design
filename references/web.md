@@ -13,7 +13,9 @@ Put this in `<head>`, before the stylesheets, so the page isn't painted twice. I
 (function () {
   var root = document.documentElement, saved = null;
   try { saved = localStorage.getItem('eink'); } catch (e) {}
-  var reader = /Kindle|Kobo|PocketBook|Tolino/i.test(navigator.userAgent);
+  var ua = navigator.userAgent;
+  // Old Kindles say "Kindle" to the server but not to scripts, hence the second test
+  var reader = /Kindle|Kobo|PocketBook|Tolino/i.test(ua) || /Linux arm.*AppleWebKit\/53[0-5]\b/.test(ua);
   var hint = reader || (window.matchMedia && matchMedia('(update: slow), (monochrome)').matches);
   if (saved === '1' || (saved === null && hint)) {
     root.setAttribute('data-eink', '');
@@ -25,7 +27,7 @@ Put this in `<head>`, before the stylesheets, so the page isn't painted twice. I
 </script>
 ```
 
-If the page is *only* for e-ink, write `<html data-eink>` and keep just the font-size lines. Size everything else in `em` or `rem`, so text, buttons and spacing scale together.
+If the page is *only* for e-ink, write `<html data-eink>` and keep just the font-size lines, without the `reader` test: scaling from the page width alone can't miss a device. Size everything else in `em` or `rem`, so text, buttons and spacing scale together.
 
 ## Old Kindle browsers
 
@@ -33,11 +35,12 @@ If the page is *only* for e-ink, write `<html data-eink>` and keep just the font
 
 - Only part of ES5 works. One arrow function, `const` or template literal is a parse error, and then *none* of the script runs. There is no `fetch`; use `XMLHttpRequest`.
 - No flex, grid or custom properties. `position: fixed` and `sticky` behave as static.
+- `navigator.userAgent` does not contain "Kindle"; only the HTTP header does. A script that looks for the name finds nothing, on exactly the device that needs it.
 - The viewport meta tag is ignored and the page is 1072 px wide on a 3.6 inch screen, so an 18 px font is about 1.5 mm tall. Scale from the page width as above, or with width media queries, which do work. `localStorage` works too.
 
 So use block layout, tables or `inline-block`, and make paging work with plain links (`?page=3`) where there is a server. Plain links are a good default for all e-ink pages anyway.
 
-PhantomJS 1.9.8 is WebKit 534.34, close enough to catch parse errors and broken layout on a PC. Load the page in it at 1072 px wide (on current Linux, start it with `OPENSSL_CONF=/dev/null`).
+PhantomJS 1.9.8 is WebKit 534.34, close enough to catch parse errors and broken layout on a PC. Load the page in it at 1072 px wide (on current Linux, start it with `OPENSSL_CONF=/dev/null`), with the user agent an old Kindle gives to scripts: `Mozilla/5.0 (X11;; U; Linux armv7l; en-us) AppleWebKit/534.26 (KHTML, like Gecko) Version/5.0 Safari/534.26`.
 
 ## Patterns
 
